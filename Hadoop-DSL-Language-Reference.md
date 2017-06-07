@@ -5,6 +5,7 @@
   * [Building the Hadoop DSL](#building-the-hadoop-dsl)
   * [Hadoop DSL Source Code](#hadoop-dsl-source-code)
   * [Hadoop DSL GroovyDoc and Sources Jars](#hadoop-dsl-groovydoc-and-sources-jars)
+  * [Hadoop DSL Syntax Auto-Completion in IntelliJ IDEA](#hadoop-dsl-syntax-auto-completion-in-intellij-idea)
   * [Learning the Hadoop DSL By Example](#learning-the-hadoop-dsl-by-example)
     * [Declarative Workflows, Jobs and Their Dependencies](#declarative-workflows-jobs-and-their-dependencies)
     * [Building the DSL](#building-the-dsl)
@@ -33,6 +34,9 @@
     * [HdfsToEspressoJob](#hdfstoespressojob)
     * [HdfsToTeradataJob](#hdfstoteradatajob)
     * [TeradataToHdfsJob](#teradatatohdfsjob)
+    * [SqlJob](#sqljob)
+    * [PinotBuildAndPushJob](#pinotbuildandpushjob)
+    * [TableauJob](#tableaujob)
   * [Complete Pig Workflow by Example](#complete-pig-workflow-by-example)
   * [Expert Hadoop DSL Functionality by Example](#expert-hadoop-dsl-functionality-by-example)
     * [Cloning Jobs, Workflows and Namespaces](#cloning-jobs-workflows-and-namespaces)
@@ -108,7 +112,7 @@ To compile the Hadoop DSL into Azkaban job and property files, see [Azkaban Feat
 
 Right now, Azkaban is the only Hadoop workflow scheduler which can be targeted by the Hadoop DSL, but eventually the Hadoop Plugin may include compilers for other schedulers such as Apache Oozie.
 
-#### Apache Oozie Status
+##### Apache Oozie Status
 Although we started on a Hadoop DSL compiler for Apache Oozie, we did not complete it, and it is currently not in a usable form. We are not currently working on it and it is unlikely to be completed.
 
 ##### Hadoop DSL Source Code
@@ -119,7 +123,7 @@ The Hadoop Plugin includes a complete set of GroovyDoc and sources jars for all 
 
 These jars are published to Bintray at https://bintray.com/convexquad/maven/linkedin-gradle-plugin-for-apache-hadoop/view#files/com/linkedin/hadoop-plugin/hadoop-plugin. Once you download the jar you want, explode it using `jar xvf <jarFile>` to get the actual GroovyDoc or sources.
 
-#### Hadoop DSL Syntax Auto-Completion in IntelliJ IDEA
+##### Hadoop DSL Syntax Auto-Completion in IntelliJ IDEA
 The Hadoop DSL supports automatic **syntax completion** in all recent versions of IntelliJ IDEA. Simply run "./gradlew idea" from the root directory of any project for which you apply the Hadoop Plugin (and the IDEA plugin), open the project in IDEA, and wait for indexing to complete. Then syntax completion will be available for the Hadoop DSL in any .gradle file. Additionally, you can CTRL-click only any Hadoop DSL language feature to click-thru to the Hadoop DSL source for that feature. This makes it very easy to check the extensive GroovyDoc that is available for every Hadoop DSL language feature.
 
 ##### Learning the Hadoop DSL By Example
