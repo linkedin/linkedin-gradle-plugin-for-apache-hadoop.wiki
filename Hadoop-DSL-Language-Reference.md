@@ -3,6 +3,7 @@
   * [What the Hadoop DSL is Not](#what-the-hadoop-dsl-is-not)
   * [Version Updates](#version-updates)
   * [Building the Hadoop DSL](#building-the-hadoop-dsl)
+  * [Apache Oozie Status](#apache-oozie-status)
   * [Hadoop DSL Source Code](#hadoop-dsl-source-code)
   * [Hadoop DSL GroovyDoc and Sources Jars](#hadoop-dsl-groovydoc-and-sources-jars)
   * [Hadoop DSL Syntax Auto-Completion in IntelliJ IDEA](#hadoop-dsl-syntax-auto-completion-in-intellij-idea)
@@ -80,16 +81,16 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 | Version | Description |
 |---------|-------------|
 | 0.12.x | Latest development series |
-| 0.12.2 | **(Recommended) Add TableauJob job type support. Fix issue with missing isGrouping property on cloned workflows.** |
+| 0.12.2 | **(Recommended) Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows.** |
 | 0.12.0 | Add initial Hadoop Plugin example project |
-| 0.11.19 | Prevent core-site.xml from polluting the IDE classpath |
-| 0.11.18 | Add supports for a required parameters check |
-| 0.11.16 | Support for Pinot job type. Support for groupJobs declaration for child workflows that generates child workflows as Azkaban embedded flows. |
+| 0.11.19 | Prevent `core-site.xml` from polluting the IDE classpath |
+| 0.11.18 | Add supports for a `required parameters` check |
+| 0.11.16 | Support for `PinotBuildAndPushJob` job type. Support for `groupJobs` declaration for child workflows that generates child workflows as Azkaban embedded flows. |
 | 0.11.4 | Automatic syntax completion for the Hadoop DSL in IntelliJ IDEA available |
 | 0.10.15 | Last recommended version in the 0.10.x series that includes Azkaban CLI tasks and improved azkabanUpload features |
 | 0.9.17 | Last recommended version in the 0.9.x series that includes a number of minor fixes |
-| 0.9.5 | Added SQL job type |
-| 0.9.1 | Add extra typed methods for Hadoop DSL SparkJob properties |
+| 0.9.5 | Added `SqlJob` job type |
+| 0.9.1 | Add extra typed methods for Hadoop DSL `SparkJob` properties |
 | 0.8.14 | Last recommended version in the 0.8.x series that includes a number of minor fixes |
 | 0.7.11 | New job types for Espresso, Gobblin and Teradata. Last recommended version in the 0.7.x series. |
 | 0.7.10 | New `HadoopShellJob` job type |
