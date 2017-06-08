@@ -1523,13 +1523,13 @@ When used together, the combination of definition sets, namespaces and Hadoop cl
 One of the advantages of Hadoop DSL namespaces is that the compiled Hadoop DSL output for each `namespace` is written to its own subdirectory (based on the `namespace` name). When you build zip artifacts for each grid in a multi-grid build, this makes it easy to use Gradle `CopySpec` declarations that pick out the correct subdirectories for each particular grid.
 ```
 // Example of using Hadoop closures for multi-grid builds. First, declare definition sets for each grid.
-definitionSet name: 'nertz', defs: [
-  var1 : 'val1_nertz',
+definitionSet name: 'dev', defs: [
+  var1 : 'val1_dev',
   var2 : true
 ]
   
-definitionSet name: 'war', defs: [
-  var1 : 'val1_war',
+definitionSet name: 'prod', defs: [
+  var1 : 'val1_prod',
   var2 : false
 ]
   
@@ -1566,8 +1566,8 @@ hadoop {
   cleanPath false
  
   // Evaluate your anonymous Hadoop closures against your named definition sets
-  evalHadoopClosures defs: 'nertz'
-  evalHadoopClosures defs: 'war'
+  evalHadoopClosures defs: 'dev'
+  evalHadoopClosures defs: 'prod'
 }
 ```
 

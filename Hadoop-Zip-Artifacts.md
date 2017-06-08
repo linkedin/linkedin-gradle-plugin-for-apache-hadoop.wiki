@@ -63,12 +63,12 @@ hadoop {
   namespace("grids") {
     // Usually you will evaluate Hadoop closures against cluster-specific definition sets, but for this
     // example we'll just hardcode in some property files
-    namespace("nertz") {
+    namespace("dev") {
       propertyFile("gridProperties") {
         // set properties ...
       }
     }
-    namespace("war") {
+    namespace("prod") {
       propertyFile("gridProperties") {
         // set properties ...
       }
@@ -91,16 +91,16 @@ hadoopZip {
     }
   }
 
-  // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Nertz" grid.
-  zip("azkabanNertz") {
-    from { fileTree("azkaban/grids/nertz").files } {       // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
+  // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Dev" grid.
+  zip("azkabanDev") {
+    from { fileTree("azkaban/grids/dev").files } {         // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
       into "."
     }
   }
 
-  // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "War" grid.
-  zip("azkabanWar") {
-    from { fileTree("azkaban/grids/war").files } {         // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
+  // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Prod" grid.
+  zip("azkabanProd") {
+    from { fileTree("azkaban/grids/prod").files } {        // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
       into "."
     }
   }

@@ -36,9 +36,9 @@ To see all of the Hadoop Plugin tasks, run `gradle tasks` in the project directo
 ```
 Hadoop Plugin tasks
 -------------------
-azkabanNertzHadoopZip - Creates a Hadoop zip archive for azkabanNertz
+azkabanDevHadoopZip - Creates a Hadoop zip archive for azkabanDev
 azkabanUpload - Uploads Hadoop zip archive to Azkaban
-azkabanWarHadoopZip - Creates a Hadoop zip archive for azkabanWar
+azkabanProdHadoopZip - Creates a Hadoop zip archive for azkabanProd
 buildAzkabanFlows - Builds the Hadoop DSL for Azkaban. Have your build task depend on this task.
 buildHadoopZips - Builds all of the Hadoop zip archives. Tasks that depend on Hadoop zips should depend on this task
 buildOozieFlows - Builds the Hadoop DSL for Apache Oozie. Have your build task depend on this task.
@@ -76,10 +76,11 @@ The Hadoop Plugin comes with the Hadoop DSL, which makes it easy to specify work
 ##### Hadoop DSL Language Reference
 The Hadoop DSL Language Reference is documented on its own page at [Hadoop DSL Language Reference](./Hadoop-DSL-Language-Reference).
 
-##### Building the Hadoop DSL for Azkaban
-Right now, Azkaban is the only Hadoop workflow scheduler which can be targeted by the Hadoop DSL, but eventually the Hadoop Plugin may include compilers for other schedulers such as Apache Oozie.
+##### Hadoop DSL Syntax Completion in IntelliJ IDEA
+The Hadoop DSL supports automatic syntax completion in all recent versions of IntelliJ IDEA. See the [Hadoop DSL Language Reference](./Hadoop-DSL-Language-Reference) to learn how to enable this feature.
 
-To see how to use the Hadoop DSL to build job files for Azkaban, see [Azkaban Features](./Azkaban-Features).
+##### Building the Hadoop DSL for Azkaban
+To learn how to use the Hadoop DSL to build job files for Azkaban, see [Azkaban Features](./Azkaban-Features).
 
 #### Hadoop Runtime Dependency Configuration
 Applying the Hadoop Plugin will create the `hadoopRuntime` dependency configuration. You should add dependencies to this configuration that your Hadoop code doesn't need at compile time, but needs at runtime when it executes on the grid.
