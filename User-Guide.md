@@ -99,6 +99,9 @@ dependencies {
 }
 ```
 
+#### Hadoop Validator
+The Hadoop Plugin includes the Hadoop Validator, which provides Gradle tasks that perform local validation of your Hadoop jobs. In particular, the Hadoop Validator includes tasks for syntax checking, schema validation and data validation for Hadoop ecosystem jobs: [Hadoop Validator](./Hadoop-Validator).
+
 #### Hadoop Zip Artifacts
 The Hadoop Plugin includes a number of features for building Hadoop zip artifacts that can be uploaded to your Hadoop workflow scheduler: [Hadoop Zip Artifacts](./Hadoop-Zip-Artifacts).
 
@@ -109,14 +112,11 @@ The Hadoop Plugin comes with tasks to compile the Hadoop DSL into job files for 
 The Hadoop Plugin comes with features that should make it much easier for you to quickly run and debug Apache Pig scripts: [Apache Pig Features](./Apache-Pig-Features).
 
 #### Apache Spark Features
-
 The Hadoop Plugin comes with features that should make it much easier for you to quickly run Apache Spark programs: [Apache Spark Features](./Apache-Spark-Features).
 
 #### Dependency Management Features
-
 The Hadoop Plugin comes with features that enable your company's Hadoop development and operations teams to disable poor dependency management practices: [Dependency Management Features](./Dependency-Management-Features).
 
 #### Source Code Metadata Features
-
 The Hadoop Plugin comes with features to record metadata about your source code and to build source code zips for your projects: [Source Code Metadata Features](./Source-Code-Metadata-Features).
 
