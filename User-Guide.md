@@ -5,6 +5,7 @@
   * [Hadoop Plugin Tasks](#hadoop-plugin-tasks)
 * [Hadoop DSL Language](#hadoop-dsl-language)
   * [Hadoop DSL Language Reference](#hadoop-dsl-language-reference)
+  * [Hadoop DSL Syntax Completion in IntelliJ IDEA](#hadoop-dsl-syntax-completion-in-intellij-idea)
   * [Building the Hadoop DSL for Azkaban](#building-the-hadoop-dsl-for-azkaban)
 * [Hadoop Runtime Dependency Configuration](#hadoop-runtime-dependency-configuration)
 * [Hadoop Zip Artifacts](#hadoop-zip-artifacts)

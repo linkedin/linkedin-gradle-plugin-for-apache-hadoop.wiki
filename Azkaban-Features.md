@@ -4,6 +4,11 @@
   * [Upload to Azkaban](#upload-to-azkaban)
   * [Configure Azkaban Upload Information](#configure-azkaban-upload-information)
   * [Password Masking](#password-masking)
+  * [Azkaban CLI Features](#azkaban-cli-features)
+    * [azkabanCancelFlow Task](#azkabancancelflow-task)
+    * [azkabanCreateProject Task](#azkabancreateproject-task)
+    * [azkabanExecuteFlow Task](#azkabanexecuteflow-task)
+    * [azkabanFlowStatus Task](#azkabanflowstatus-task)
 
 #### Azkaban Features
 The Hadoop Plugin comes with tasks to compile the Hadoop DSL into job files for Azkaban and to upload zip artifacts to Azkaban.
