@@ -1,6 +1,6 @@
 #### Table of Contents
 * [Hadoop Validator](#hadoop-validator)
-  * [.hadoopValidatorProperties file](#hadoopvalidatorproperties-file)
+  * [The .hadoopValidatorProperties file](#the-hadoopvalidatorproperties-file)
   * [Run the Hadoop Validation Task](#run-the-hadoop-validation-task)
   * [Apache Pig Validation Tasks](#apache-pig-validation-tasks)
     * [pigDataExists Task](#pigdataexists-task)
@@ -16,7 +16,7 @@ Currently, the Hadoop Validator provides validation tasks for Apache Pig jobs. H
 
 Please note that the Hadoop Validator is currently an **experimental** feature.
 
-##### `.hadoopValidatorProperties` file
+##### The `.hadoopValidatorProperties` file
 Many of the validation tasks depend on information stored in the `.hadoopValidatorProperties` file in the project directory. If this file does not exist, it will be automatically created by the Hadoop Plugin.
 
 ##### Run the Hadoop Validation Task
