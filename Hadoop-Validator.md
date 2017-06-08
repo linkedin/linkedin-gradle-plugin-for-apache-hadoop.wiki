@@ -1,3 +1,12 @@
+#### Table of Contents
+* [Hadoop Validator](#hadoop-validator)
+  * [.hadoopValidatorProperties file](#hadoopvalidatorproperties-file)
+  * [Run the Hadoop Validation Task](#run-the-hadoop-validation-task)
+  * [Apache Pig Validation Tasks](#apache-pig-validation-tasks)
+    * [pigDataExists Task](#pigdataexists-task)
+    * [pigDependencyExists Task](#pigdependencyexists-task)
+    * [pigSyntaxValidator Task](#pigsyntaxvalidator-task)
+
 #### Hadoop Validator
 The Hadoop Plugin includes the Hadoop Validator, which provides Gradle tasks that perform local validation of your Hadoop jobs. In particular, the Hadoop Validator includes tasks for data validation, schema validation and syntax checking for Hadoop ecosystem jobs.
 
