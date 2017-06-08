@@ -87,7 +87,7 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 | 0.11.18 | Add supports for a `required parameters` check |
 | 0.11.16 | Support for `PinotBuildAndPushJob` job type. Support for `groupJobs` declaration for child workflows that generates child workflows as Azkaban embedded flows. |
 | 0.11.4 | Automatic syntax completion for the Hadoop DSL in IntelliJ IDEA available |
-| 0.10.15 | Last recommended version in the 0.10.x series that includes Azkaban CLI tasks and improved azkabanUpload features |
+| 0.10.15 | Last recommended version in the 0.10.x series that includes Azkaban CLI tasks and improved `azkabanUpload` features |
 | 0.9.17 | Last recommended version in the 0.9.x series that includes a number of minor fixes |
 | 0.9.5 | Added `SqlJob` job type |
 | 0.9.1 | Add extra typed methods for Hadoop DSL `SparkJob` properties |
@@ -125,7 +125,9 @@ The Hadoop Plugin includes a complete set of GroovyDoc and sources jars for all 
 These jars are published to Bintray at https://bintray.com/convexquad/maven/linkedin-gradle-plugin-for-apache-hadoop/view#files/com/linkedin/hadoop-plugin/hadoop-plugin. Once you download the jar you want, explode it using `jar xvf <jarFile>` to get the actual GroovyDoc or sources.
 
 ##### Hadoop DSL Syntax Auto-Completion in IntelliJ IDEA
-The Hadoop DSL supports automatic **syntax completion** in all recent versions of IntelliJ IDEA. Simply run "./gradlew idea" from the root directory of any project for which you apply the Hadoop Plugin (and the IDEA plugin), open the project in IDEA, and wait for indexing to complete. Then syntax completion will be available for the Hadoop DSL in any .gradle file. Additionally, you can CTRL-click only any Hadoop DSL language feature to click-thru to the Hadoop DSL source for that feature. This makes it very easy to check the extensive GroovyDoc that is available for every Hadoop DSL language feature.
+The Hadoop DSL supports automatic **syntax completion** in all recent versions of IntelliJ IDEA. Simply run `./gradlew idea` from the root directory of any project for which you apply the Hadoop Plugin (and the IDEA plugin), open the project in IDEA, and wait for indexing to complete. Then syntax completion will be available for the Hadoop DSL in any .gradle file.
+
+Additionally, you can CTRL-click only any Hadoop DSL language feature to click-thru to the Hadoop DSL source for that feature. This makes it very easy to check the extensive GroovyDoc that is available for every Hadoop DSL language feature.
 
 ##### Learning the Hadoop DSL By Example
 ###### Declarative Workflows, Jobs and Their Dependencies
@@ -462,7 +464,9 @@ Another way this can be useful is to declare a workflow once in global scope, th
 
 For Azkaban, the Hadoop DSL will build job files for child workflows in subfolders of the folder in which the parent flow is built. We made the design decision that the child workflows do not actually produce Azkaban "embedded" flow types. Rather, when you examine the parent workflow in Azkaban, the entire flow (including the child workflows) will appear in Azkaban as one seamless flow (although you will see obvious places in the flow where the child workflows begin and end).
 
-**(Since version 0.11.16)** A community member contributed an option to generated Azkaban "embedded" flow types for child workflows. In a child workflow, make the optional declaration `groupJobs true`, and you will get an Azkaban embedded flow for the child workflow. If you look at the Azkaban user interface page that shows your workflow DAG, you will see your child workflow grouped under an icon in the DAG. Note that an unfortunate (and unavoidable) side-effect of using Azkaban embedded flows is that the embedded flow itself also shows up as a top-level flow in the Azkaban project page for your project.
+**(Since version 0.11.16)** A community member contributed an option to generated Azkaban "embedded" flow types for child workflows. In a child workflow, make the optional declaration `groupJobs true`, and you will get an Azkaban embedded flow for the child workflow. If you look at the Azkaban user interface page that shows your workflow DAG, you will see your child workflow grouped under an icon in the DAG.
+
+Note that an unfortunate (and unavoidable) side-effect of using Azkaban embedded flows is that the embedded flow itself also shows up as a top-level flow in the Azkaban project page for your project.
 ``` 
 hadoop {
   buildPath "azkaban"
@@ -953,7 +957,7 @@ pinotBuildAndPushJob('jobName') {
 ```
 
 ###### TableauJob
-**(Since version 0.12.1)** Extends the `HadoopJavaJob` class. The job type for Tableau jobs. This job type refreshes the specified Tableau workbook.
+**(Since version 0.12.1)** Extends the `HadoopJavaJob` class. The job type for Tableau jobs that refreshes the specified Tableau workbook.
 ```
 tableauJob('jobName') {
   usesWorkbookName 'workbookName'  // Required
