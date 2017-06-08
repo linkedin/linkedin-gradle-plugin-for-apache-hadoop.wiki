@@ -3,18 +3,20 @@ The Hadoop Plugin includes the Hadoop Validator, which provides Gradle tasks tha
 
 These tasks should deliver a signficant boost in developer productivity by enabling you to validate your Hadoop jobs locally at build time, which helps you to avoid the process of waiting for your Hadoop job to be submitted to the cluster, only to see the job fail due to a trivial error.
 
-Currently, the Hadoop Validator provides validation tasks for Apache Pig jobs. However, the Hadoop Validator is built in such a way that it can be easily extended for other Hadoop ecosystem bundles like Apache Hive or Apache Spark. Please note that the Haodop Validator is currently an **experimental** feature.
+Currently, the Hadoop Validator provides validation tasks for Apache Pig jobs. However, the Hadoop Validator is built in such a way that it can be easily extended for other Hadoop ecosystem bundles like Apache Hive or Apache Spark.
+
+Please note that the Haodop Validator is currently an **experimental** feature.
+
+##### `.hadoopValidatorProperties` file
+Many of the validation tasks depend on information stored in the `.hadoopValidatorProperties` file in the project directory. If this file does not exist, it will be automatically created by the Hadoop Plugin.
 
 ##### Run the Hadoop Validation Task
 To execute the Hadoop Validator tasks for your project, run `./gradlew hadoopValidate`. The Hadoop Validator will examine the jobs configured with the Hadoop DSL for your project and attempt to validate them.
 
 Currently, the `hadoopValidate` task executes the `pigValidate` task for Apache Pig jobs.
 
-##### `.hadoopValidatorProperties` file
-Many of the validation tasks depend on information stored in the `.hadoopValidatorProperties` file in the project directory. If this file does not exist, it will be automatically created by the Hadoop Plugin.
-
 ##### Apache Pig Validation Tasks
-The `pigValidate` task finds the Apache Pig jobs configured with the Hadoop DSL in your project and executes the `pigDataExists`, `pigDependencyExists`, and `pigSyntaxValidator` tasks described below.
+The `pigValidate` task finds the Apache Pig jobs configured with the Hadoop DSL in your project and executes the `pigDataExists`, `pigDependencyExists` and `pigSyntaxValidator` tasks described below.
 
 ###### `pigDataExists` Task
 This task checks for existence of data files loaded by Apache Pig in HDFS, whose NameNode address has to be specified in the `.hadoopValidatorProperties` file.

@@ -8,6 +8,7 @@
   * [Hadoop DSL Syntax Completion in IntelliJ IDEA](#hadoop-dsl-syntax-completion-in-intellij-idea)
   * [Building the Hadoop DSL for Azkaban](#building-the-hadoop-dsl-for-azkaban)
 * [Hadoop Runtime Dependency Configuration](#hadoop-runtime-dependency-configuration)
+* [Hadoop Validator](#hadoop-validator)
 * [Hadoop Zip Artifacts](#hadoop-zip-artifacts)
 * [Azkaban Features](#azkaban-features)
 * [Apache Pig Features](#apache-pig-features)
