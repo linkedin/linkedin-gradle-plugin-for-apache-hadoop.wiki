@@ -592,6 +592,8 @@ You can easily declare different types of jobs using the Hadoop DSL. When the Ha
 
 ###### Job
 The `Job` class is intended as a base class - you will probably never declare a pure `job` in your DSL. However, all job types inherit the methods and properties of the `Job` class.
+
+**(Since version 0.11.16)** The `Job` class now supports `required parameters` that declares the required properties for the job.
 ```
  
 // Job is the base class for all other job types. You will probably never declare a pure Job
@@ -605,6 +607,9 @@ job('jobName') {
   writes files: [
     'bazz' : '/user/bazz/foobar'        // Declares that this job writes this HDFS path. Will be used during static checking of the DSL.
   ]
+  required parameters: [
+    'bazz', 'propertyName1'             // Declares that this job must declare the properties named 'bazz' and 'propertyName1'
+  ]
   set properties: [
     'propertyName1' : 'propertyValue1'  // Sets propertyName1=propertyValue1 in the job file
   ]
