@@ -11,7 +11,7 @@
 * [Hadoop Validator](#hadoop-validator)
 * [Hadoop Zip Artifacts](#hadoop-zip-artifacts)
 * [Azkaban Features](#azkaban-features)
-* [Apache Oozie Features](#oozie-features)
+* [Apache Oozie Features](#apache-oozie-features)
 * [Apache Pig Features](#apache-pig-features)
 * [Apache Spark Features](#apache-spark-features)
 * [Dependency Management Features](#dependency-management-features)
