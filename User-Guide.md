@@ -11,6 +11,7 @@
 * [Hadoop Validator](#hadoop-validator)
 * [Hadoop Zip Artifacts](#hadoop-zip-artifacts)
 * [Azkaban Features](#azkaban-features)
+* [Apache Oozie Features](#oozie-features)
 * [Apache Pig Features](#apache-pig-features)
 * [Apache Spark Features](#apache-spark-features)
 * [Dependency Management Features](#dependency-management-features)
@@ -108,6 +109,9 @@ The Hadoop Plugin includes a number of features for building Hadoop zip artifact
 
 #### Azkaban Features
 The Hadoop Plugin comes with tasks to compile the Hadoop DSL into job files for Azkaban and to upload zip artifacts to Azkaban: [Azkaban Features](./Azkaban-Features).
+
+#### Apache Oozie Features
+The Hadoop Plugin comes with tasks to execute Apache Oozie commands and to upload zip artifacts to versioned directories on HDFS: [Oozie Features](./Oozie-Features).
 
 #### Apache Pig Features
 The Hadoop Plugin comes with features that should make it much easier for you to quickly run and debug Apache Pig scripts: [Apache Pig Features](./Apache-Pig-Features).
