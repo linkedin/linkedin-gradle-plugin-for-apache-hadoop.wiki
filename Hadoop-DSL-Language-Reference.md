@@ -974,7 +974,7 @@ tableauJob('jobName') {
 ###### HdfsWaitJob
 **(Since version 0.12.4)** Extends the `HadoopJavaJob` class. This job type waits for fresh data in HDFS. The job will poll the given directory for any subdirectories created since the specified freshness duration.
 
-The `directoryFreshness`, `timeoutAfter` and `sleepTime` parameters all take a duration specified in the number of days, hours, minutes and seconds, e.g. `26H 10D 37M` = 26 hours, 10 days, and 37 minutes, `40H 22M` = 40 hours and 22 minutes and `20S` = 20 seconds.
+The `directoryFreshness`, `timeoutAfter` and `sleepTime` parameters all take a duration specified in the desired number of days, hours, minutes and seconds, e.g. `26H 10D 37M` = 26 hours, 10 days, and 37 minutes; `40H 22M` = 40 hours and 22 minutes; and `20S` = 20 seconds.
 ```
 hdfsWaitJob('jobName') {
   jvmClasspath './lib/*'           // Sets the classpath of the JVM started by Azkaban to run the job
