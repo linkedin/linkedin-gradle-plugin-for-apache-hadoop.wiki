@@ -972,17 +972,17 @@ tableauJob('jobName') {
 ```
 
 ###### HdfsWaitJob
-**(Since version 0.12.4)** Extends the `HadoopJavaJob` class. This job type waits for fresh data in HDFS. The job will poll the given directory for any subdirectories created since the specified duration.
+**(Since version 0.12.4)** Extends the `HadoopJavaJob` class. This job type waits for fresh data in HDFS. The job will poll the given directory for any subdirectories created since the specified freshness duration.
 
-The `directoryFreshness`, `timeoutAfter` and `sleepTime` parameters all take a duration specified in number of days, hours, minutes and seconds, e.g. `26H 10D 37M` = 26 hours, 10 days, and 37 minutes, `40H 22M` = 40 hours and 22 minutes, and `20S` = 20 seconds.
+The `directoryFreshness`, `timeoutAfter` and `sleepTime` parameters all take a duration specified in the number of days, hours, minutes and seconds, e.g. `26H 10D 37M` = 26 hours, 10 days, and 37 minutes, `40H 22M` = 40 hours and 22 minutes and `20S` = 20 seconds.
 ```
 hdfsWaitJob('jobName') {
   jvmClasspath './lib/*'           // Sets the classpath of the JVM started by Azkaban to run the job
-  directoryPath '/data/foo/bar'    // Required. Specifies the path in HDFS under which to check for fresh data.
-  directoryFreshness '15H 4M 10S'  // Required. Specifies how recently a subdirectory in `directoryPath` must have been created for the freshness check to pass.
-  timeoutAfter '1D 11S'            // Required. Specifies how long the should continue to run before it times out.
+  directoryPath '/data/foo/bar'    // Required. Specifies the target directory in HDFS under which to check for fresh data.
+  directoryFreshness '15H 4M 10S'  // Required. Specifies how recently a subdirectory in the target directory must have been created for the freshness check to pass.
+  timeoutAfter '1D 11S'            // Required. Specifies how long the job should continue to run before it times out.
   failOnTimeout true               // Required. Whether or not the job should fail if it times out.
-  sleepTime '2M 10S'               // Optional. How long to wait between polling HDFS and making a check for fresh data.
+  sleepTime '2M 10S'               // Optional. How long to wait between polling HDFS to make a check for fresh data.
 }
 ```
 
