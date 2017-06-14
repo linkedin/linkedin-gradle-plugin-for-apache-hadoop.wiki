@@ -38,6 +38,7 @@
     * [SqlJob](#sqljob)
     * [PinotBuildAndPushJob](#pinotbuildandpushjob)
     * [TableauJob](#tableaujob)
+    * [HdfsWaitJob](#hdfswaitjob)
   * [Complete Pig Workflow by Example](#complete-pig-workflow-by-example)
   * [Expert Hadoop DSL Functionality by Example](#expert-hadoop-dsl-functionality-by-example)
     * [Cloning Jobs, Workflows and Namespaces](#cloning-jobs-workflows-and-namespaces)
@@ -81,7 +82,8 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 | Version | Description |
 |---------|-------------|
 | 0.12.x | Latest development series |
-| 0.12.2 | **(Recommended) Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows.** |
+| 0.12.4 | **(Recommended) Add `HdfsWaitJob` job type that waits for fresh data in HDFS** |
+| 0.12.2 | Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows. |
 | 0.12.0 | Add initial Hadoop Plugin example project |
 | 0.11.19 | Prevent `core-site.xml` from polluting the IDE classpath |
 | 0.11.18 | Add supports for a `required parameters` check |
@@ -966,6 +968,21 @@ pinotBuildAndPushJob('jobName') {
 ```
 tableauJob('jobName') {
   usesWorkbookName 'workbookName'  // Required
+}
+```
+
+###### HdfsWaitJob
+**(Since version 0.12.4)** Extends the `HadoopJavaJob` class. This job type waits for fresh data in HDFS. The job will poll the given directory for any subdirectories created since the specified duration.
+
+The `directoryFreshness`, `timeoutAfter` and `sleepTime` parameters all take a duration specified in number of days, hours, minutes and seconds, e.g. `26H 10D 37M` = 26 hours, 10 days, and 37 minutes, `40H 22M` = 40 hours and 22 minutes, and `20S` = 20 seconds.
+```
+hdfsWaitJob('jobName') {
+  jvmClasspath './lib/*'           // Sets the classpath of the JVM started by Azkaban to run the job
+  directoryPath '/data/foo/bar'    // Required. Specifies the path in HDFS under which to check for fresh data.
+  directoryFreshness '15H 4M 10S'  // Required. Specifies how recently a subdirectory in `directoryPath` must have been created for the freshness check to pass.
+  timeoutAfter '1D 11S'            // Required. Specifies how long the should continue to run before it times out.
+  failOnTimeout true               // Required. Whether or not the job should fail if it times out.
+  sleepTime '2M 10S'               // Optional. How long to wait between polling HDFS and making a check for fresh data.
 }
 ```
 
