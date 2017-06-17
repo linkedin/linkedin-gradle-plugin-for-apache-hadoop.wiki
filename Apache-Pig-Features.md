@@ -23,13 +23,13 @@ If you are using the Hadoop Plugin at LinkedIn, you don't need to do anything to
 
 In the out-of-the-box setup, the Plugin will use the directory `~/.hadoopPlugin` on your local box and the directory `/export/home/${user.name}/.hadoopPlugin` on the gateway for its working files.
 
-The plugin will first check if the `azkabanRuntime` configuration exists; if not, it will use the configuration `runtime`. If neither of these configurations exist, you will have to setup a `.pigProperties` file to tell the Hadoop Plugin how to run your Pig tasks as in the sections below.
+The plugin will automatically rsync all of the dependencies in the `hadoopRuntime` Gradle dependency configuration to the gateway before it executes your script. If you want to use another dependency configuration instead, you can tell the plugin to use this configuration in the `.pigProperties` file described below.
 
 ##### Customize the Plugin Setup
 If you wish to customize the setup, in your Hadoop Plugin project add a file called `.pigProperties` with the following:
 ```
 # Example custom setup that runs on the cluster gateway at LinkedIn. In the file <projectDir>/.pigProperties:
-dependencyConf=azkabanRuntime
+dependencyConf=hadoopRuntime
 pigCacheDir=/home/your-user-name/.hadoopPlugin
 pigCommand=/export/apps/pig/latest/bin/pig
 pigOptions=
@@ -41,7 +41,7 @@ remoteSshOpts=-q -K
 
 We recommend adding this file to your project's `.gitignore`, so that every developer on the project can have their own `.pigProperties` file.
 
-* `dependencyConf` - Specifies which Gradle configuration will be used to determine your transitive jar dependencies. You probably want `runtime`. All dependencies in this specified configuration will be rsync'd to the remote machine and passed to Pig through its `pig.additional.jars` command line property. This line can also be deleted if your project has no runtime dependencies.
+* `dependencyConf` - Specifies which Gradle configuration will be used to determine your transitive jar dependencies. By default, this is set to `hadoopRuntime`. All dependencies in this specified configuration will be rsync'd to the remote machine and passed to Pig through its `pig.additional.jars` command line property. This line can also be deleted if your project has no runtime dependencies.
 * `pigCacheDir` - Directory on your local machine that will be rsync'd to the remote machine
 * `pigCommand` - Command that runs Apache Pig
 * `pigOptions` - Additional options to pass to Pig
@@ -53,7 +53,7 @@ We recommend adding this file to your project's `.gitignore`, so that every deve
 If you have a local install of Apache Pig, you can easily setup the Plugin to call your local install of Pig instead of Pig on a remote machine.
 ```
 # Example setup to run on a local install of Pig. In the file <projectDir>/.pigProperties:
-dependencyConf=runtime
+dependencyConf=hadoopRuntime
 pigCacheDir=/home/abain/.hadoopPlugin
 pigCommand=pigCommand=/home/abain/pig-0.12.0/bin/pig
 pigOptions=-Dudf.import.list=org.apache.pig.builtin.:oink.:com.linkedin.pig.:com.linkedin.pig.date. -x local
