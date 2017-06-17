@@ -82,6 +82,7 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 | Version | Description |
 |---------|-------------|
 | 0.12.x | Latest development series |
+| 0.12.8 | **(Recommended) New Hadoop DSL `applyUserProfile` method is available** |
 | 0.12.4 | **(Recommended) Add `HdfsWaitJob` job type that waits for fresh data in HDFS** |
 | 0.12.2 | Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows. |
 | 0.12.0 | Add initial Hadoop Plugin example project |
@@ -1589,9 +1590,9 @@ hadoop {
 ```
 
 ##### Applying Hadoop DSL User Profiles by Example
-**(Since version 0.6.10)** Hadoop DSL profiles are simply Gradle scripts in which users apply their own definition set overrides. Users often want to override definition set parameters like HDFS input paths, home directory paths, job configuration values, etc.
+**(Since version 0.6.10. Support for the applyUserProfile method since version 0.12.8.)** Hadoop DSL profiles are simply Gradle scripts in which users apply their own definition set overrides. Users often want to override definition set parameters like HDFS input paths, home directory paths, job configuration values, etc.
 
-The Hadoop DSL provides the `applyProfile` helper function, which simply applies the given Gradle script if it exists, and ignores it otherwise. We recommend that you store user profile scripts in a particular directory and that you keep them in source control. Then you can easily apply user profile scripts as shown in the example below.
+The Hadoop DSL provides the `applyUserProfile` and `applyProfile` helper functions to simplify applying user profile scripts. We recommend that you store user profile scripts in the `src/main/profiles` directory and that you keep them in source control. Then you can easily apply user profile scripts as shown in the example below.
 ```
 // In your regular Hadoop DSL scripts you specify definition sets
 definitionSet defs: [
@@ -1599,8 +1600,17 @@ definitionSet defs: [
   'notify.email' : 'teamEmail@linkedin.com'
 ]
  
-// Now use the applyProfile to apply each user's profile script, if it exists
-applyProfile from: "${project.projectDir}/src/main/profiles/${System.properties['user.name']}.gradle"
+// Now use the applyUserProfile to apply each user's profile script, if it exists. By default,
+// applyUserProfile looks file the file <userName>.gradle in the "src/main/profiles" directory.
+applyUserProfile()
+
+// You can also override the optional profileName and pathName parameters if you
+// want to use the applyUserProfile method to apply a particular profile script.
+// applyUserProfile profileName: 'ackermann.gradle', profilePath: 'src/main/otherProfiles'
+
+// You can also use the old applyProfile method if you want to specify the complete path to the
+// profile script
+// applyProfile from: "${project.projectDir}/src/main/profiles/${System.properties['user.name']}.gradle"
  
 // Now in the file src/main/profiles/userName.gradle each user keeps their own definitionSet overrides.
 // We recommend that you keep profile scripts in source control so people only need to create them once.
