@@ -1592,7 +1592,9 @@ hadoop {
 ##### Applying Hadoop DSL User Profiles by Example
 **(Since version 0.6.10. Support for the `applyUserProfile` method since version 0.12.8.)** Hadoop DSL profiles are simply Gradle scripts in which users apply their own definition set overrides. Users often want to override definition set parameters like HDFS input paths, home directory paths, job configuration values, etc.
 
-The Hadoop DSL provides the `applyUserProfile` and `applyProfile` helper functions to simplify applying user profile scripts. We recommend that you store user profile scripts in the `src/main/profiles` directory and that you keep them in source control. Then you can easily apply user profile scripts as shown in the example below.
+We recommend that you store user profile scripts in the `src/main/profiles` directory with the name `userName.gradle` and that you keep them in source control. Then you can easily apply user profile scripts with the Hadoop DSL `applyUserProfile` and `applyProfile` helper functions as shown in the example below.
+
+We recommend that you use the newer `applyUserProfile` method. By default, this method looks file the `userName.gradle` in the `src/main/profiles` directory. You can override this behavior by specifying the optional `profileName` and `pathName` parameters, or by specifying `-PprofileName=<profileName>` and `-PpathName=<pathName>` on the Gradle command line.
 ```
 // In your regular Hadoop DSL scripts you specify definition sets
 definitionSet defs: [
