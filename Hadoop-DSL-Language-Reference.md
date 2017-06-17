@@ -83,7 +83,7 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 |---------|-------------|
 | 0.12.x | Latest development series |
 | 0.12.8 | **(Recommended) New Hadoop DSL `applyUserProfile` method is available** |
-| 0.12.4 | **(Recommended) Add `HdfsWaitJob` job type that waits for fresh data in HDFS** |
+| 0.12.4 | Add `HdfsWaitJob` job type that waits for fresh data in HDFS |
 | 0.12.2 | Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows. |
 | 0.12.0 | Add initial Hadoop Plugin example project |
 | 0.11.19 | Prevent `core-site.xml` from polluting the IDE classpath |
@@ -1590,7 +1590,7 @@ hadoop {
 ```
 
 ##### Applying Hadoop DSL User Profiles by Example
-**(Since version 0.6.10. Support for the applyUserProfile method since version 0.12.8.)** Hadoop DSL profiles are simply Gradle scripts in which users apply their own definition set overrides. Users often want to override definition set parameters like HDFS input paths, home directory paths, job configuration values, etc.
+**(Since version 0.6.10. Support for the `applyUserProfile` method since version 0.12.8.)** Hadoop DSL profiles are simply Gradle scripts in which users apply their own definition set overrides. Users often want to override definition set parameters like HDFS input paths, home directory paths, job configuration values, etc.
 
 The Hadoop DSL provides the `applyUserProfile` and `applyProfile` helper functions to simplify applying user profile scripts. We recommend that you store user profile scripts in the `src/main/profiles` directory and that you keep them in source control. Then you can easily apply user profile scripts as shown in the example below.
 ```
