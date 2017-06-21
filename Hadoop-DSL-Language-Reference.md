@@ -128,7 +128,7 @@ The Hadoop Plugin includes a complete set of GroovyDoc and sources jars for all 
 These jars are published to Bintray at https://bintray.com/convexquad/maven/linkedin-gradle-plugin-for-apache-hadoop/view#files/com/linkedin/hadoop-plugin/hadoop-plugin. Once you download the jar you want, explode it using `jar xvf <jarFile>` to get the actual GroovyDoc or sources.
 
 ##### Hadoop DSL Syntax Auto-Completion in IntelliJ IDEA
-The Hadoop DSL supports automatic **syntax completion** in all recent versions of IntelliJ IDEA. Simply run `./gradlew idea` from the root directory of any project for which you apply the Hadoop Plugin (and the IDEA plugin), open the project in IDEA, and wait for indexing to complete. Then syntax completion will be available for the Hadoop DSL in any .gradle file.
+The Hadoop DSL supports automatic **syntax completion** in all recent versions of IntelliJ IDEA. Simply run `./gradlew idea` from the root directory of any project for which you apply the Hadoop Plugin (and the `idea` and `java` plugins), open the project in IDEA, and wait for indexing to complete. Then syntax completion will be available for the Hadoop DSL in any .gradle file.
 
 Additionally, you can CTRL-click only any Hadoop DSL language feature to click-thru to the Hadoop DSL source for that feature. This makes it very easy to check the extensive GroovyDoc that is available for every Hadoop DSL language feature.
 
