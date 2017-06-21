@@ -15,7 +15,7 @@ These features were specifically designed this way to reduce the amount of "magi
 ##### Declare the Library Path and Hadoop Zip Artifacts
 To configure what zip artifacts you want to build, declare a `hadoopZip` block. Each zip you build will contain all of the dependencies in the `hadoopRuntime` dependency configuration.
 
-By default, these dependencies will be placed in the root directory of the zip. However, you can customize this path within the zip by setting the `libPath` property in the `hadoopZip` block. Most users either set this property to `./lib` or just leave it set to the default value.
+By default, these dependencies will be placed in the root directory of the zip. However, you can customize this path within the zip by setting the `libPath` property in the `hadoopZip` block. Most users either set this property to `lib` or just leave it set to the default value.
 
 Within a `hadoopZip` block, invoke the `zip` method to declare a Hadoop zip artifact. Invoking the `zip` method creates a Gradle Zip task whose artifact name is set to `projectName-projectVersion-zipName.zip` (with `zipName` as the artifact classifier).
 
