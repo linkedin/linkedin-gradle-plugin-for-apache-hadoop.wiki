@@ -34,19 +34,15 @@ hadoopZip {
  
   // Declare Hadoop zip artifacts by using "zip". The idea is to give you an easy to way generate zips that are customized
   // for different Hadoop clusters or workflow managers. The zip name is added as a classifier to the artifact name.
-  zip("azkaban") {
+  zip("azkabanDev") {
     // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
-    from { fileTree("azkaban").files } {
-      into "."
-    }
+    from { fileTree("azkabanDev").files }
   }
 
   // You can use zip more than once to specify many zips for different clusters or workflow managers
-  zip("oozie") {
+  zip("azkabanProd") {
     // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
-    from { fileTree("oozie").files } {
-      into "."
-    }
+    from { fileTree("azkabanProd").files } 
   }
 }
 ```
@@ -86,23 +82,17 @@ hadoopZip {
       into "src/main/pig"
     }
     // Add all the compiled Hadoop DSL files except for the grid-specific files under azkaban/grids
-    from { fileTree("azkaban").exclude("grids").files } {  // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
-      into "."
-    }
+    from { fileTree("azkaban").exclude("grids").files }  // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
   }
 
   // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Dev" grid.
   zip("azkabanDev") {
-    from { fileTree("azkaban/grids/dev").files } {         // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
-      into "."
-    }
+    from { fileTree("azkaban/grids/dev").files }         // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
   }
 
   // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Prod" grid.
   zip("azkabanProd") {
-    from { fileTree("azkaban/grids/prod").files } {        // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
-      into "."
-    }
+    from { fileTree("azkaban/grids/prod").files }        // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
   }
 }
 ```
