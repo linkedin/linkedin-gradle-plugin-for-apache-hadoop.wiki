@@ -104,7 +104,7 @@ build.dependsOn buildHadoopZips
 
 For each definition set file, the Automatic Build will apply the definition set file, your user profile file and your workflow files. Then it will build the compiled Hadoop DSL output files. At the end, you will have one set of compiled output files for each of your definition set files.
 
-If you declare one definition set file per grid (for example, `src/main/definitions/devGrid.gradle` and `src/main/definitions/prodGrid.gradle`), you will get compiled output files for each grid without having to use any advanced Hadoop DSL language features like `namespace` or `hadoopClosure`. This makes it very easy to build Hadoop DSL output customized for each of your Hadoop grids.
+If you declare one definition set file per grid (such as `src/main/definitions/devGrid.gradle` and `src/main/definitions/prodGrid.gradle`), you will get compiled output files for each grid without having to use any advanced Hadoop DSL language features like `namespace` or `hadoopClosure`. This makes it very easy to build Hadoop DSL output customized for each of your Hadoop grids.
 
 You can easily customize the location of your definition set, user profile and workflow files. You can also enable `showSetup = true` to get information about the steps the Automatic Build is taking to configure your build. Once you have configured the `hadoopDslBuild` block in your `build.gradle` file, call the `autoSetup` method to process the Automatic Build.
 ```
