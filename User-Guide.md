@@ -7,6 +7,9 @@
   * [Hadoop DSL Language Reference](#hadoop-dsl-language-reference)
   * [Hadoop DSL Syntax Completion in IntelliJ IDEA](#hadoop-dsl-syntax-completion-in-intellij-idea)
   * [Building the Hadoop DSL for Azkaban](#building-the-hadoop-dsl-for-azkaban)
+  * [Hadoop DSL Automatic Builds](#hadoop-dsl-automatic-builds)
+    * [External State](#external-state)
+    * [External Gradle Scripts](#external-gradle-scripts)
 * [Hadoop Runtime Dependency Configuration](#hadoop-runtime-dependency-configuration)
 * [Hadoop Validator](#hadoop-validator)
 * [Hadoop Zip Artifacts](#hadoop-zip-artifacts)
@@ -83,7 +86,61 @@ The Hadoop DSL Language Reference is documented on its own page at [Hadoop DSL L
 The Hadoop DSL supports automatic syntax completion in all recent versions of IntelliJ IDEA. See the [Hadoop DSL Language Reference](./Hadoop-DSL-Language-Reference) to learn how to enable this feature.
 
 ##### Building the Hadoop DSL for Azkaban
-To learn how to use the Hadoop DSL to build job files for Azkaban, see [Azkaban Features](./Azkaban-Features).
+Run the `buildAzkabanFlows` task to compile the Hadoop DSL into Azkaban job files. Generally, one of your build steps should depend on this task (usually the task that builds the Azkaban zip).
+```
+// Assume this file contains your Hadoop DSL
+apply from: 'src/main/gradle/workflows.gradle'
+  
+// The build depends on the Hadoop zips, which depends on compiling the Hadoop DSL
+startHadoopZips.dependsOn buildAzkabanFlows
+build.dependsOn buildHadoopZips
+   
+// Additionally, you need to configure the hadoopZip block. Read the section on Hadoop
+// Zip Artifacts to understand how to add the compiled Hadoop DSL files to your zip.
+```
+
+##### Hadoop DSL Automatic Builds
+**(Since version 0.13.1)** Hadoop DSL Automatic Builds are a new way to build the Hadoop DSL that makes it very easy to customize the Hadoop DSL for multiple grids. Hadoop DSL Automatic Builds will automatically find your Hadoop DSL definition set files, user profile scripts and workflow scripts. For each definition set file, the Automatic Build will apply the definition set file, your user profile file and your workflow files. Then it will build the compiled Hadoop DSL output files. At the end, you will have one set of compiled output files for each of your definition set files.
+
+If you declare one definition set file per Hadoop cluster (for example, `src/main/definitions/devGrid.gradle` and `src/main/definitions/prodGrid.gradle`), you will get compiled output files for each grid without having to use any advanced Hadoop DSL language features like `namespace` or `hadoopClosure`. This makes it very easy to build Hadoop DSL output customized for each of your Hadoop grids.
+
+You can easily customize the location of your definition set, user profile and workflow files. You can also enable `showSetup = true` to get information about the steps the Automatic Build is taking to configure your build. Once you have configured the `hadoopDslBuild` block in your `build.gradle` file, call the `autoSetup` method to process the Automatic Build.
+```
+// In your build.gradle file
+// No need to manually apply your Hadoop DSL workflow scripts! They will be applied automatically.
+ 
+// Now configure the hadoopDslBuild block and call autoSetup at the end to process it
+hadoopDslBuild {
+  showSetup = true  // Set showSetup = true show information about the automatic build process. Set to false by default.
+  definitions = "src/main/definitions"  // Automatic builds will rebuild the Hadoop DSL for each file in this directory. Set to "src/main/definitions" by default.
+  profiles = "src/main/profiles"        // Automatic builds will apply your user profile script from this directory (if it exists). Set to "src/main/profiles" by default.
+  // Automatic builds will apply all the .gradle files in this directory. Set to "src/main/gradle" by default.
+  workflows = "src/main/gradle"         // Automatic builds will apply all the .gradle files in this directory. Set to "src/main/gradle" by default.
+}.autoSetup()  // Call the autoSetup method to process the build
+ 
+// If you want to accept all the defaults, you can write this as a one-liner:
+// hadoopDslBuild.autoSetup()
+ 
+// The build depends on the Hadoop zips, which depends on compiling the Hadoop DSL
+startHadoopZips.dependsOn buildAzkabanFlows
+build.dependsOn buildHadoopZips
+ 
+// Now when the buildAzkabanFlows task runs, you will get one set of output files under the Hadoop DSL
+// buildPath folder for each definition set file in the definitions folder
+ 
+// Additionally, you need to configure the hadoopZip block. Read the section on the
+// hadoopZip block to understand how to add the compiled Hadoop DSL files to your zip.
+```
+
+###### External State
+In between applying each definition set file found under the `definitions` path, the state of the Hadoop DSL will be cleared, so that the new definition set file can be applied and the user profile and workflow scripts can be reapplied.
+
+Since the user profile and workflow scripts may each be reapplied several times, any code you have in these files that affects non-Hadoop DSL state may not work correctly, especially if that code assumes that it is processed only once. In particular, any code that assumes Gradle extension properties (such as `ext.extensionVariableName`) are set only once might not work correctly.
+
+###### External Gradle Scripts
+Hadoop DSL Automatic Builds will automatically apply any Gradle scripts found under `src/main/gradle`. If you have helper scripts that you would like to apply manually, simply move them to another path or to a subdirectory of `src/main/gradle` (subdirectories are not processed automatically).
+
+Similarly, if you have common definitions, you can move them into a common definitions file in a subdirectory under `src/main/definitions` and then apply from this common file in each of your definition set files in `src/main/definitions`.
 
 #### Hadoop Runtime Dependency Configuration
 Applying the Hadoop Plugin will create the `hadoopRuntime` dependency configuration. You should add dependencies to this configuration that your Hadoop code doesn't need at compile time, but needs at runtime when it executes on the grid.
