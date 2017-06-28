@@ -1531,7 +1531,9 @@ hadoop {
 }
 ```
 
-###### Building Multi-Grid Workflows by Example
+##### Building Multi-Grid Workflows by Example
+**(Hadoop DSL Automatic Builds since version 0.13.1)** Try using Hadoop DSL Automatic Builds as described in the next section to easily build workflows customized for multiple grids! We have left the original documentation for this section in place for reference (or for users that want to manually orchestrate their Hadoop DSL workflows).
+
 When used together, the combination of definition sets, namespaces and Hadoop closures allow you to easily declare and build grid-specific Hadoop DSL workflows, without having to copy and paste any Hadoop DSL code for each grid. To build multi-grid Hadoop DSL workflows using definition sets, namespaces and Hadoop closures, you should do the following:
 
 * Declare a named definition set for each grid with `definitionSet`. If some of your definitions have default values, you can add them to the default (unnamed) definition set.
@@ -1589,6 +1591,13 @@ hadoop {
   evalHadoopClosures defs: 'prod'
 }
 ```
+
+##### Hadoop DSL Automatic Builds for Simple Multi-Grid Builds
+**(Since version 0.13.1)** Instead of using Hadoop DSL `namespace`, `hadoopClosure` and `evalHadoopClosure` language features to declare multi-grid builds (as described in the previous section), you can now use Hadoop DSL Automatic Builds as described at [Hadoop DSL Automatic Builds](./User-Guide#hadoop-dsl-automatic-builds) to easily build workflows customized for multiple grids.
+
+Add your Hadoop DSL `definitionSet` declarations for each grid to `src/main/definitions/<gridName>.gradle`, your Hadoop DSL user profile scripts to `src/main/profiles/<userName>.gradle` and your Hadoop DSL workflow files to `src/main/gradle`. Then Hadoop DSL Automatic Builds will rebuild the Hadoop DSL for each definition set file by applying the definition set file, your user profile file (if it exists) and all the Hadoop DSL workflow files automatically.
+
+In your workflow files, you don't need to wrap your Hadoop DSL code in Hadoop DSL `namespace` or `hadoopClosure` declarations or call `evalHadoopClosures` - the automatic build process will take care of it for you. Of course, you can still use all of these Hadoop DSL language features in your code, as they can still be very useful for advanced users that wish to declare reusable Hadoop DSL blocks or otherwise manually orchestrate their Hadoop DSL workflows.
 
 ##### Applying Hadoop DSL User Profiles by Example
 **(Since version 0.6.10. Support for the `applyUserProfile` method since version 0.12.9.)** Hadoop DSL profiles are simply Gradle scripts in which users apply their own definition set overrides. Users often want to override definition set parameters like HDFS input paths, home directory paths, job configuration values, etc.
