@@ -100,9 +100,11 @@ build.dependsOn buildHadoopZips
 ```
 
 ##### Hadoop DSL Automatic Builds
-**(Since version 0.13.1)** Hadoop DSL Automatic Builds are a new way to build the Hadoop DSL that makes it very easy to customize the Hadoop DSL for multiple grids. Hadoop DSL Automatic Builds will automatically find your Hadoop DSL definition set files, user profile scripts and workflow scripts. For each definition set file, the Automatic Build will apply the definition set file, your user profile file and your workflow files. Then it will build the compiled Hadoop DSL output files. At the end, you will have one set of compiled output files for each of your definition set files.
+**(Since version 0.13.1)** Hadoop DSL Automatic Builds are a new way to build the Hadoop DSL that makes it very easy to customize the Hadoop DSL for multiple grids. Hadoop DSL Automatic Builds will automatically find your Hadoop DSL definition set files, user profile scripts and workflow scripts.
 
-If you declare one definition set file per Hadoop cluster (for example, `src/main/definitions/devGrid.gradle` and `src/main/definitions/prodGrid.gradle`), you will get compiled output files for each grid without having to use any advanced Hadoop DSL language features like `namespace` or `hadoopClosure`. This makes it very easy to build Hadoop DSL output customized for each of your Hadoop grids.
+For each definition set file, the Automatic Build will apply the definition set file, your user profile file and your workflow files. Then it will build the compiled Hadoop DSL output files. At the end, you will have one set of compiled output files for each of your definition set files.
+
+If you declare one definition set file per grid (for example, `src/main/definitions/devGrid.gradle` and `src/main/definitions/prodGrid.gradle`), you will get compiled output files for each grid without having to use any advanced Hadoop DSL language features like `namespace` or `hadoopClosure`. This makes it very easy to build Hadoop DSL output customized for each of your Hadoop grids.
 
 You can easily customize the location of your definition set, user profile and workflow files. You can also enable `showSetup = true` to get information about the steps the Automatic Build is taking to configure your build. Once you have configured the `hadoopDslBuild` block in your `build.gradle` file, call the `autoSetup` method to process the Automatic Build.
 ```
@@ -111,7 +113,7 @@ You can easily customize the location of your definition set, user profile and w
  
 // Now configure the hadoopDslBuild block and call autoSetup at the end to process it
 hadoopDslBuild {
-  showSetup = true  // Set showSetup = true show information about the automatic build process. Set to false by default.
+  showSetup = true                      // Set showSetup = true to show info about the automatic build process. Set to false by default.
   definitions = "src/main/definitions"  // Automatic builds will rebuild the Hadoop DSL for each file in this directory. Set to "src/main/definitions" by default.
   profiles = "src/main/profiles"        // Automatic builds will apply your user profile script from this directory (if it exists). Set to "src/main/profiles" by default.
   // Automatic builds will apply all the .gradle files in this directory. Set to "src/main/gradle" by default.
@@ -125,8 +127,8 @@ hadoopDslBuild {
 startHadoopZips.dependsOn buildAzkabanFlows
 build.dependsOn buildHadoopZips
  
-// Now when the buildAzkabanFlows task runs, you will get one set of output files under the Hadoop DSL
-// buildPath folder for each definition set file in the definitions folder
+// Now when the buildAzkabanFlows task runs, you will get one set of output files under the Hadoop
+// DSL buildPath folder for each definition set file in the definitions folder.
  
 // Additionally, you need to configure the hadoopZip block. Read the section on the
 // hadoopZip block to understand how to add the compiled Hadoop DSL files to your zip.
