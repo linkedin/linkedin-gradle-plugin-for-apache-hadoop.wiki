@@ -48,32 +48,9 @@ hadoopZip {
 ```
 
 ##### Declare Base CopySpecs
-Within a `hadoopZip` block, you can declare a `base` block containing Gradle CopySpecs that should be added to every Hadoop zip you declare (including the `main` zip, if you declare one). The idea behind this method is to provide an easy way to specify common files that should be added to every zip. Using this declaration is optional.
-
-Using `base` is an especially convenient way to add the files that are the same for every cluster to your Hadoop zip artifacts. In the following example, we show how to add the compiled Hadoop DSL files that are common to all clusters using `base`, and then declare Hadoop `zip` artifacts that additionally contain cluster-specific Hadoop DSL files.
+Within a `hadoopZip` block, you can declare a `base` block containing Gradle CopySpecs that should be added to every Hadoop zip you declare (including the `main` zip, if you declare one). The idea behind this method is to provide an easy way to specify common files that should be added to every zip. Using this declaration is optional. Using `base` is an especially convenient way to add the files that are the same for every cluster to your Hadoop zip artifacts.
 ```
-hadoop {
-  buildPath "azkaban"
-  
-  // Declare a Hadoop DSL namespace to hold grid-specific elements
-  namespace("grids") {
-    // Usually you will evaluate Hadoop closures against cluster-specific definition sets, but for this
-    // example we'll just hardcode in some property files
-    namespace("dev") {
-      propertyFile("gridProperties") {
-        // set properties ...
-      }
-    }
-    namespace("prod") {
-      propertyFile("gridProperties") {
-        // set properties ...
-      }
-    }
-  }
-
-  // Declare Hadoop DSL elements common to all grids
-  // ...
-}
+// In your <rootProject>/<project>/build.gradle:
 
 hadoopZip {
   // Declare base CopySpecs that will be included in all the other Hadoop zips you declare
@@ -81,18 +58,14 @@ hadoopZip {
     from("src/main/pig") {
       into "src/main/pig"
     }
-    // Add all the compiled Hadoop DSL files except for the grid-specific files under azkaban/grids
-    from { fileTree("azkaban").exclude("grids").files }  // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
   }
 
-  // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Dev" grid.
+  // Declare Hadoop zip artifacts for your project for dev and prod grids
   zip("azkabanDev") {
-    from { fileTree("azkaban/grids/dev").files }         // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
+    // Automatically includes files from "src/main/pig" since this CopySpec was declared in base
   }
-
-  // Automatically includes the base CopySpecs. Also add the grid-specific Hadoop DSL files for the "Prod" grid.
   zip("azkabanProd") {
-    from { fileTree("azkaban/grids/prod").files }        // Add extra brackets for lazy evaluation of the Hadoop DSL buildPath folder
+    // Automatically includes files from "src/main/pig" since this CopySpec was declared in base
   }
 }
 ```
