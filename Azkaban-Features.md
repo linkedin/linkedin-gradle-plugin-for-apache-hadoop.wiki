@@ -1,6 +1,5 @@
 #### Table of Contents
 * [Azkaban Features](#azkaban-features)
-  * [Build the Hadoop DSL for Azkaban](#build-the-hadoop-dsl-for-azkaban)
   * [Upload to Azkaban](#upload-to-azkaban)
   * [Configure Azkaban Upload Information](#configure-azkaban-upload-information)
   * [Password Masking](#password-masking)
@@ -11,21 +10,7 @@
     * [azkabanFlowStatus Task](#azkabanflowstatus-task)
 
 #### Azkaban Features
-The Hadoop Plugin comes with tasks to compile the Hadoop DSL into job files for Azkaban and to upload zip artifacts to Azkaban.
-
-##### Build the Hadoop DSL for Azkaban
-Run the `buildAzkabanFlows` task to compile the Hadoop DSL into Azkaban job files. Generally, one of your build steps should depend on this task (usually the task that builds the Azkaban zip). If you are just using the Hadoop DSL to specify parameters for jobs you want to run on the gateway and you are not actually running any jobs in Azkaban, you don't need to depend on this task.
-```
-// Assume this file contains your Hadoop DSL
-apply from: 'src/main/gradle/workflows.gradle'
-  
-// The build depends on the Hadoop zips, which depends on compiling the Hadoop DSL
-startHadoopZips.dependsOn buildAzkabanFlows
-build.dependsOn buildHadoopZips
-   
-// Additionally, you need to configure the hadoopZip block. Read the section on Hadoop
-// Zip Artifacts to understand how to add the compiled Hadoop DSL files to your zip.
-```
+The Hadoop Plugin comes with features that enable you to interact with Azkaban from the command line.
 
 ##### Upload to Azkaban
 **(Since version 0.5.14 - Contributed by Akshay Rai. Interactive mode since version 0.10.8 - Contributed by Pranay Hasan)** To upload to Azkaban, run `gradle azkabanUpload --no-daemon`. When you run this command, the task will enter into an interactive mode that will help you configure your upload information and save it to the `.azkabanPlugin.json` file in your project directory.
