@@ -81,8 +81,9 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 
 | Version | Description |
 |---------|-------------|
-| 0.12.x | Latest development series |
-| 0.12.9 | **(Recommended) New Hadoop DSL `applyUserProfile` method is available** |
+| 0.13.x | Latest development series |
+| 0.13.1 | **(Recommended) Hadoop DSL Automatic Builds for simple multi-grid builds** |
+| 0.12.9 | New Hadoop DSL `applyUserProfile` method is available |
 | 0.12.4 | Add `HdfsWaitJob` job type that waits for fresh data in HDFS |
 | 0.12.2 | Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows. |
 | 0.12.0 | Add initial Hadoop Plugin example project |
@@ -112,7 +113,7 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 | 0.2.9	| Initial stable release |
 
 ##### Building the Hadoop DSL
-To compile the Hadoop DSL into Azkaban job and property files, see [Azkaban Features](./Azkaban-Features).
+To compile the Hadoop DSL into Azkaban job and property files, see [Building the Hadoop DSL for Azkaban](./User-Guide#building-the-hadoop-dsl-for-azkaban).
 
 Right now, Azkaban is the only Hadoop workflow scheduler which can be targeted by the Hadoop DSL, but eventually the Hadoop Plugin may include compilers for other schedulers such as Apache Oozie.
 

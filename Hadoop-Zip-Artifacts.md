@@ -96,5 +96,5 @@ These are no-op placeholder tasks that allow you to setup task dependencies rela
 
 When the Hadoop zip artifacts are built, first the `startHadoopZips` task runs, then the generated Zip tasks for each `zip` you declared in the `hadoopZip` block run, and finally the `buildHadoopZips` task runs. If you declare that `startHadoopZips` depends on task A, you are guaranteed that task A will run before any Hadoop zip artifacts are built. Similarly, if you declare that task B depends on `buildHadoopZips`, you are guaranteed that the Hadoop zips will have finished building before task B starts.
 
-Usually, you want to declare that the task that builds the Hadoop DSL depends on the `startHadoopZips` task, and that the `build` task depends on the `buildHadoopZips` task. See the section on Azkaban features for more information and examples: [Azkaban Features](./Azkaban-Features).
+Usually, you want to declare that the task that builds the Hadoop DSL depends on the `startHadoopZips` task, and that the `build` task depends on the `buildHadoopZips` task. See the section on Building the Hadoop DSL for Azkaban for more information: [Building the Hadoop DSL for Azkaban](./User-Guide#building-the-hadoop-dsl-for-azkaban).
 
