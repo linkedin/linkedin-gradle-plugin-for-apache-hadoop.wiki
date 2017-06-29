@@ -113,26 +113,50 @@ You can easily customize the location of your definition set, user profile and w
  
 // Now configure the hadoopDslBuild block and call autoSetup at the end to process it
 hadoopDslBuild {
-  showSetup = true                      // Set showSetup = true to show info about the automatic build process. Set to false by default.
-  definitions = "src/main/definitions"  // Automatic builds will rebuild the Hadoop DSL for each file in this directory. Set to "src/main/definitions" by default.
-  profiles = "src/main/profiles"        // Automatic builds will apply your user profile script from this directory (if it exists). Set to "src/main/profiles" by default.
-  // Automatic builds will apply all the .gradle files in this directory. Set to "src/main/gradle" by default.
-  workflows = "src/main/gradle"         // Automatic builds will apply all the .gradle files in this directory. Set to "src/main/gradle" by default.
-}.autoSetup()  // Call the autoSetup method to process the build
- 
-// If you want to accept all the defaults, you can write this as a one-liner:
-// hadoopDslBuild.autoSetup()
- 
+  showSetup = true  // Set showSetup = true to show info about the automatic build process. Set to false by default.
+}.autoSetup()   // Call the autoSetup method to process the build
+  
+// If you want to accept all the defaults, you can write this as a one-liner instead:
+hadoopDslBuild.autoSetup()
+
 // The build depends on the Hadoop zips, which depends on compiling the Hadoop DSL
 startHadoopZips.dependsOn buildAzkabanFlows
 build.dependsOn buildHadoopZips
- 
+  
 // Now when the buildAzkabanFlows task runs, you will get one set of output files under the Hadoop
 // DSL buildPath folder for each definition set file in the definitions folder.
- 
+  
 // Additionally, you need to configure the hadoopZip block. Read the section on the
 // hadoopZip block to understand how to add the compiled Hadoop DSL files to your zip.
+
+// Here is a guide to all the options you can set on the hadoopDslBlock if you want to customize the automatic build process
+hadoopDslBuild {
+  showSetup = true                      // Set showSetup = true to show info about the automatic build process. Set to false by default.
+  
+  definitions = "src/main/definitions"  // Automatic builds will rebuild the Hadoop DSL for each file in this directory. Set to "src/main/definitions" by default.
+  profiles = "src/main/profiles"        // Automatic builds will apply your user profile script from this directory (if it exists). Set to "src/main/profiles" by default.
+  workflows = "src/main/gradle"         // Automatic builds will apply all the .gradle files in this directory. Set to "src/main/gradle" by default.
+  
+  // The following properties enable you to specify exactly which definition and workflow files to apply (and the order in which to apply them). These
+  // properties override the definitions and workflows paths specified above. Use these properties if you want to control exactly what definition and
+  // workflow files should be applied and in what order (otherwise, all workflow files will be applied in alphabetic order by file name).
+  definitionFiles = files(['src/main/otherDefs/defs1.gradle', 'src/main/otherDefs/defs2.gradle']   // Set to null by default
+  workflowFiles = files(['src/main/otherFlows/flows1.gradle', 'src/main/otherFlows/defs2.gradle']  // Set to null by default
+  
+  // The following properties enable you to customize the user profile to apply. These can also be customized with command line options.
+  profileName = 'ackermann'  // Optional - defaults to null (in which case your user name is used). Name of the user profile to apply. Pass -PprofileName=<name> on the command line to override.
+  skipProfile = false        // Optional - defaults to false. Specifies whether or not to skip applying the user profile. Pass -PskipProfile=true on the command line to override.
+  
+}.autoSetup()  // Call the autoSetup method to process the build
 ```
+
+###### Customizing the Automatic Build
+
+In the `hadoopDslBuild` block you can set a number of properties that enable you to customize the behavior of the Automatic Build process. All of these properties are optional and can be left unspecified if you want to accept the default behavior.
+
+In particular, you can set the `definitionFiles` and `workflowFiles` properties to Gradle `FileCollection` instances if you want to specify exactly which files to apply and their order. These properties will override the `definitions` and `workflows` properties that specify the paths from which to read these files.
+
+You can also set the `profileName` and `skipProfile` properties to control what Hadoop DSL user profile file is applied (which must exist in the path specified by the `profiles` property). You can override these settings by using the `-PprofileName=<name>` and `-PskipProfile=true` command line options.
 
 ###### External State
 In between applying each definition set file found under the `definitions` path, the state of the Hadoop DSL will be cleared, so that the new definition set file can be applied and the user profile and workflow scripts can be reapplied.
