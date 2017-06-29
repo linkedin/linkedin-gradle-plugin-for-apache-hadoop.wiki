@@ -83,7 +83,8 @@ The following versions of the Hadoop Plugin contain feature updates to the Hadoo
 | Version | Description |
 |---------|-------------|
 | 0.13.x | Latest development series |
-| 0.13.1 | **(Recommended) Hadoop DSL Automatic Builds for simple multi-grid builds** |
+| 0.13.2 | **(Recommended) Add checkExactPath method to HdfsWaitJob job type and add more options to Hadoop DSL Automatic Builds** |
+| 0.13.1 | Hadoop DSL Automatic Builds for simple multi-grid builds |
 | 0.12.9 | New Hadoop DSL `applyUserProfile` method is available |
 | 0.12.4 | Add `HdfsWaitJob` job type that waits for fresh data in HDFS |
 | 0.12.2 | Add `TableauJob` job type support. Fix issue with missing `isGrouping` property on cloned workflows. |
