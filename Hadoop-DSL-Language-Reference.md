@@ -986,6 +986,7 @@ hdfsWaitJob('jobName') {
   directoryFreshness '15H 4M 10S'  // Required. Specifies how recently a subdirectory in the target directory must have been created for the freshness check to pass.
   timeoutAfter '1D 11S'            // Required. Specifies how long the job should continue to run before it times out.
   failOnTimeout true               // Required. Whether or not the job should fail if it times out.
+  checkExactPath true              // Optional. Specifies whether or not to check of the exact target directory path or for files underneath it.
   sleepTime '2M 10S'               // Optional. How long to wait between polling HDFS to make a check for fresh data.
 }
 ```
