@@ -143,6 +143,10 @@ hadoopDslBuild {
   // https://docs.gradle.org/2.13/userguide/working_with_files.html for a reference on how to specify Gradle file collections.
   definitionFiles = files(['src/main/otherDefs/defs1.gradle', 'src/main/otherDefs/defs2.gradle']   // Set to null by default
   workflowFiles = files(['src/main/otherFlows/flows1.gradle', 'src/main/otherFlows/defs2.gradle']  // Set to null by default
+
+  // Property to specify what workflow files should be applied first before any other workflow
+  // files. Use this to apply helper scripts that should be applied before anything else.
+  workflowFilesFirst = files(['src/main/gradle/common.gradle']
   
   // The following properties enable you to customize the user profile to apply. These can also be customized with command line options.
   profileName = 'ackermann'  // Optional - defaults to null (in which case your user name is used). Name of the user profile to apply. Pass -PprofileName=<name> on the command line to override.
@@ -155,7 +159,7 @@ hadoopDslBuild {
 
 In the `hadoopDslBuild` block you can set a number of properties that enable you to customize the behavior of the Automatic Build process. All of these properties are optional and can be left unspecified if you want to accept the default behavior.
 
-In particular, you can set the `definitionFiles` and `workflowFiles` properties to Gradle `FileCollection` instances if you want to specify exactly which files to apply and their order. These properties will override the `definitions` and `workflows` properties that specify the paths from which to read these files.
+In particular, you can set the `definitionFiles` and `workflowFiles` properties to Gradle `FileCollection` instances if you want to specify exactly which files to apply and their order. These properties will override the `definitions` and `workflows` properties that specify the paths from which to read these files. For workflow files, you can specify that the Automatic Build should always apply certain files first by setting the `workflowFilesFirst` property to a Gradle `FileCollection` instance.
 
 You can also set the `profileName` and `skipProfile` properties to control what Hadoop DSL user profile file is applied (which must exist in the path specified by the `profiles` property). You can override these settings by using the `-PprofileName=<name>` and `-PskipProfile=true` command line options.
 
@@ -165,9 +169,9 @@ In between applying each definition set file found under the `definitions` path,
 Since the user profile and workflow scripts may each be reapplied several times, any code you have in these files that affects non-Hadoop DSL state may not work correctly, especially if that code assumes that it is processed only once. In particular, any code that assumes Gradle extension properties (such as `ext.extensionVariableName`) are set only once might not work correctly.
 
 ###### External Gradle Scripts
-Hadoop DSL Automatic Builds will automatically apply any Gradle scripts found under `src/main/gradle`. If you have helper scripts that you would like to apply manually, simply move them to another path or to a subdirectory of `src/main/gradle` (subdirectories are not processed automatically).
+Hadoop DSL Automatic Builds will automatically apply any Gradle scripts found under the `workflows` path. If you have helper scripts that you would like to apply manually, simply move them to another path or to a subdirectory of `workflows` (subdirectories are not processed automatically). Another way to apply helper scripts is to set the `workflowFilesFirst` property described above.
 
-Similarly, if you have common definitions, you can move them into a common definitions file in a subdirectory under `src/main/definitions` and then apply from this common file in each of your definition set files in `src/main/definitions`.
+For common definitions, you can move them into a common definitions file in a subdirectory under the `definitions` path and then apply from this common file in each of your definition files.
 
 #### Hadoop Runtime Dependency Configuration
 Applying the Hadoop Plugin will create the `hadoopRuntime` dependency configuration. You should add dependencies to this configuration that your Hadoop code doesn't need at compile time, but needs at runtime when it executes on the grid.
