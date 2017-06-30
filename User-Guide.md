@@ -139,7 +139,8 @@ hadoopDslBuild {
   
   // The following properties enable you to specify exactly which definition and workflow files to apply (and the order in which to apply them). These
   // properties override the definitions and workflows paths specified above. Use these properties if you want to control exactly what definition and
-  // workflow files should be applied and in what order (otherwise, all workflow files will be applied in alphabetic order by file name).
+  // workflow files should be applied and in what order (otherwise, all workflow files will be applied in alphabetic order by file name). See
+  // https://docs.gradle.org/2.13/userguide/working_with_files.html for a reference on how to specify Gradle file collections.
   definitionFiles = files(['src/main/otherDefs/defs1.gradle', 'src/main/otherDefs/defs2.gradle']   // Set to null by default
   workflowFiles = files(['src/main/otherFlows/flows1.gradle', 'src/main/otherFlows/defs2.gradle']  // Set to null by default
   
